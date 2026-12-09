@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что держит твой вес</title>
+<meta name="description" content="15 вопросов, 3 минуты. Узнай, какие причины тормозят похудение именно у тебя и с чего начать.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Что держит твой вес">
+<meta property="og:description" content="15 вопросов, 3 минуты. Узнай, какие причины тормозят похудение именно у тебя и с чего начать.">
+<meta property="og:image" content="https://nelli-fit.github.io/test-ves/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nelli-fit.github.io/test-ves/">
+<meta name="theme-color" content="#FBF7F3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F3; --card:#FFFFFF; --ink:#2E2024; --muted:#8B7579;
+    --accent:#8E3348; --plate:#7A2C3E; --soft:#F3E3E6; --line:#EADCD8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:520px;margin:0 auto;padding:24px 16px 40px}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.2}
+  em{font-style:italic;color:var(--accent)}
+  .screen{display:none}
+  .screen.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 22px}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .cover h1{font-size:36px;margin:14px 0 14px}
+  .cover p{color:var(--muted)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 26px}
+  .pill{background:var(--soft);color:var(--accent);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+  .btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--accent);color:#fff;
+    font:600 16px Montserrat,system-ui,sans-serif;cursor:pointer;padding:15px 18px;text-align:center;text-decoration:none}
+  .btn:active{transform:scale(.99)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  .author{display:flex;align-items:center;gap:12px;margin-top:22px;color:var(--muted);font-size:14px}
+  .mono{width:44px;height:44px;border-radius:50%;background:var(--plate);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:20px;flex:none}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;min-height:44px}
+  .back{background:none;border:0;color:var(--muted);font:500 15px Montserrat,sans-serif;cursor:pointer;padding:10px 4px;min-height:44px}
+  .count{color:var(--muted);font-size:14px}
+  .bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:22px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .3s}
+  .q h2{font-size:24px;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .opt{display:block;width:100%;min-height:56px;text-align:left;background:var(--card);border:1.5px solid var(--line);
+    border-radius:14px;padding:14px 16px;font:500 16px/1.4 Montserrat,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+  .opt:hover{border-color:#D6B3BB}
+  .opt.sel{border-color:var(--accent);background:var(--soft)}
+  .res h1{font-size:30px;margin:10px 0 12px}
+  .res h3{font-size:21px;margin:28px 0 10px}
+  .res p{margin-bottom:10px}
+  .res ul,.res ol{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .res li{position:relative;padding-left:22px}
+  .res ul li:before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:#D6B3BB}
+  .res ol{counter-reset:n}
+  .res ol li{padding-left:34px;counter-increment:n}
+  .res ol li:before{content:counter(n);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;
+    background:var(--accent);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .case{border-left:3px solid var(--accent);background:var(--bg);border-radius:0 14px 14px 0;padding:14px 16px;margin-top:22px}
+  .case b{color:var(--accent)}
+  .second{background:var(--soft);border-radius:16px;padding:18px;margin-top:26px}
+  .second .kicker{margin-bottom:6px}
+  .second h3{margin:0 0 8px;font-size:20px}
+  .second p:last-child{margin-bottom:0}
+  .chart{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .row .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px}
+  .row .lbl b{font-weight:600}
+  .track{height:10px;background:var(--line);border-radius:10px;overflow:hidden}
+  .track i{display:block;height:100%;background:#D6B3BB;border-radius:10px;width:0;transition:width .8s ease}
+  .row.main .track i{background:var(--accent)}
+  .row.main .lbl span{font-weight:600}
+  .note{background:var(--plate);color:#fff;border-radius:18px;padding:22px 20px;margin:28px 0 16px}
+  .note h3{color:#fff;margin:0 0 10px}
+  .note p:last-child{margin-bottom:0}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .small{font-size:13px;color:var(--muted);margin-top:22px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;
+    padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="screen cover" id="s-cover">
+    <div class="card">
+      <div class="kicker">Тест фитнес-тренера</div>
+      <h1>Что держит <em>твой вес</em></h1>
+      <p>Узнаешь, какие причины тормозят похудение именно у тебя и с чего начать. Отвечай, как есть на самом деле, а не как «правильно».</p>
+      <div class="meta"><span class="pill">3 минуты</span><span class="pill">15 вопросов</span></div>
+      <button class="btn" id="start">Начать</button>
+      <div class="author"><div class="mono">Н</div><div>Нелли, персональный фитнес-тренер, диплом FPA</div></div>
+    </div>
+  </section>
+
+  <section class="screen q" id="s-q">
+    <div class="top">
+      <button class="back" id="back">&larr; Назад</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="bar"><i id="barfill"></i></div>
+    <h2 id="qtext"></h2>
+    <div class="hint" id="qhint"></div>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <section class="screen res" id="s-res">
+    <div class="card">
+      <div class="kicker">Сильнее всего твой вес держат</div>
+      <h1 id="r-title"></h1>
+      <p id="r-core"></p>
+
+      <h3>Как это выглядит</h3>
+      <ul id="r-scenes"></ul>
+
+      <h3>Почему так</h3>
+      <p id="r-why"></p>
+
+      <h3>С чего начать</h3>
+      <ol id="r-steps"></ol>
+
+      <div class="case" id="r-case"></div>
+
+      <div class="second" id="r-second">
+        <div class="kicker">Вторая причина</div>
+        <h3 id="r2-title"></h3>
+        <p id="r2-text"></p>
+      </div>
+
+      <h3>Все 5 причин у тебя</h3>
+      <p class="count" style="margin-bottom:12px">Обычно причин две-три сразу, и они цепляются друг за друга.</p>
+      <div class="chart" id="chart"></div>
+
+      <div class="note">
+        <h3>Что дальше</h3>
+        <p>Теперь ты знаешь, с чего начать. В боте тебя ждет шпаргалка по белку и доступ в мой закрытый канал с полезными материалами.</p>
+        <p>А если захочешь разобрать свою связку причин со мной лично, там же расскажу, как попасть на бесплатный разбор.</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn" id="cta" href="https://t.me/nelly_club_bot" target="_blank" rel="noopener">Забрать шпаргалку и доступ в канал</a>
+        <button class="btn ghost" id="share">Поделиться тестом</button>
+        <button class="btn ghost" id="again">Пройти заново</button>
+      </div>
+
+      <p class="small">Тест помогает увидеть свои привычки. Если ты 2-3 месяца честно все делаешь, а вес стоит, сходи к эндокринологу и сдай анализы.</p>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast">Ссылка скопирована</div>
+
+<script>
+// Статистика: Google-таблица. Пусто = ничего не отправляется.
+var STATS_WEBHOOK = '';
+// Кнопка ведет в бота с меткой результата: /start test_<причина>
+var BOT = 'https://t.me/nelly_club_bot?start=test_';
+var STORE = 'test-ves-v1';
+var MAX = 14; // максимум баллов у каждой причины: 5 ситуационных по 2 + 2 точечных по 2
+
+// K - незаметные калории, D - тело на экономии, M - уходят мышцы, V - весы сбивают, S - сон и стресс
+var ORDER = ['K','M','S','D','V']; // порядок при ничьей, если не решил вопрос 15
+var KEY = {K:'kalorii', D:'dvizhenie', M:'myshcy', V:'vesy', S:'son'};
+var NAMES = {K:'Незаметные калории', D:'Тело на экономии', M:'Уходят мышцы', V:'Весы сбивают', S:'Сон и стресс'};
+
+// [вопрос, подсказка, [[ответ, причина, баллы], ...]]
+var Q = [
+ ['Вес стоит уже пару недель. Что первым приходит в голову?', '', [
+  ['Я и так почти не двигаюсь, куда еще меньше есть','D',2],
+  ['Все, не работает. Надо резать еще','V',2],
+  ['Наверное, где-то недосчитываю: перекусы, кофе, выходные','K',2],
+  ['Последнее время сплю плохо и постоянно на нервах','S',2],
+  ['Вроде худею, а тело все равно мягкое','M',2]]],
+ ['Что ты пьешь в течение дня, кроме воды и чая без сахара?', '', [
+  ['Почти ничего','K',0],
+  ['Кофе с молоком, иногда сок','K',1],
+  ['Латте или раф каждый день, соки, газировка, бокал вина вечером','K',2]]],
+ ['Сколько шагов у тебя в среднем в день?', 'Можно подсмотреть в телефоне', [
+  ['Больше 8 000','D',0],
+  ['5 000 - 8 000','D',1],
+  ['Меньше 5 000 (или не знаю, но в основном сижу)','D',2]]],
+ ['Вспомни вчерашний день. Белок (мясо, рыба, яйца, творог, йогурт) был...', '', [
+  ['В каждом приеме пищи','M',0],
+  ['В одном-двух','M',1],
+  ['Почти не было: каши, бутерброды, салаты, перекусы','M',2]]],
+ ['Как часто ты встаешь на весы?', '', [
+  ['Раз в неделю или реже, больше смотрю на замеры','V',0],
+  ['Пару раз в неделю','V',1],
+  ['Каждое утро, и от цифры зависит настроение','V',2]]],
+ ['Сколько ты обычно спишь?', '', [
+  ['7-9 часов','S',0],
+  ['Около 6-7','S',1],
+  ['Меньше 6, или сон рваный','S',2]]],
+ ['Пятница, вечер, ты устала. Что вероятнее всего?', '', [
+  ['Поужинаю чем-то быстрым: бутерброд, лапша, сладкое к чаю','M',2],
+  ['Залипну в телефон до ночи и незаметно съем что-то сладкое «для настроения»','S',2],
+  ['Закажу доставку: «я же заслужила»','K',2],
+  ['В субботу утром взвешусь, и от цифры будут зависеть все выходные','V',2],
+  ['Лягу на диван и все выходные почти не выйду из дома','D',2]]],
+ ['Выходные по сравнению с буднями:', '', [
+  ['Ем примерно так же','K',0],
+  ['Чуть больше, но без перебора','K',1],
+  ['В будни держусь, а в выходные «отпускаю»: гости, рестораны, доставка','K',2]]],
+ ['Как проходит твой обычный день?', '', [
+  ['Много хожу пешком, день активный','D',0],
+  ['По-разному','D',1],
+  ['Машина или такси, весь день за компьютером, вечером диван','D',2]]],
+ ['Силовые тренировки (зал, гантели, тренажеры) в твоей неделе:', '', [
+  ['2-3 раза в неделю','M',0],
+  ['Иногда, без системы','M',1],
+  ['Нет совсем или только кардио: бег, дорожка, танцы','M',2]]],
+ ['Ты начала худеть, неделю старалась, а весы не сдвинулись. Что дальше?', '', [
+  ['Продолжаю: знаю, что так бывает','V',0],
+  ['Расстраиваюсь, но держусь','V',1],
+  ['Бросаю: «мне ничего не помогает»','V',2]]],
+ ['Когда скучно, грустно или нервно, тебя тянет...', '', [
+  ['Никуда особенно, справляюсь без еды','S',0],
+  ['Иногда на что-то вкусное','S',1],
+  ['К холодильнику или за сладким, особенно вечером','S',2]]],
+ ['Какая фраза звучит как ты?', '', [
+  ['«У меня, наверное, встал метаболизм»','V',2],
+  ['«Похудела, а в зеркале все равно не нравлюсь»','M',2],
+  ['«Я ем, когда нервничаю»','S',2],
+  ['«Да я почти ничего не ем», а вес не уходит','K',2],
+  ['«Я так устаю», хотя весь день сижу: работа, дорога, диван','D',2]]],
+ ['Если бы завтра можно было поменять одну вещь, что бы ты выбрала?', '', [
+  ['Высыпаться и не заедать стресс','S',2],
+  ['Знать точно, сколько я на самом деле съедаю','K',2],
+  ['Перестать срываться из-за цифры на весах','V',2],
+  ['Начать больше двигаться в течение дня','D',2],
+  ['Перестать быть «мягкой» и увидеть форму','M',2]]],
+ ['Если совсем честно, что больше всего похоже на тебя?', '', [
+  ['Двигаюсь меньше, чем мне кажется','D',2],
+  ['Белка мало, силовых нет','M',2],
+  ['Бросаю, когда весы стоят','V',2],
+  ['Плохо сплю и заедаю стресс','S',2],
+  ['Ем вроде нормально, но не считаю перекусы, напитки и выходные','K',2]]]
+];
+
+var R = {
+ K:{core:'Ты ешь больше, чем думаешь. Не потому что нет силы воли: просто часть еды и напитков не попадает в счет.',
+  scenes:['Ешь «как обычно», а вес стоит.','Кофе с сиропом, сок, бокал вина за еду не считаются.','В будни держишься, а в выходные «отпускаешь».','Нет сил готовить, и снова доставка.'],
+  why:'Люди в среднем занижают съеденное на треть и больше, и не специально. 5 дней дефицита + 2 дня «отпустила» = неделя в ноль. Метаболизм тут ни при чем.',
+  steps:['Неделю записывай все, включая напитки, соусы и выходные. Не чтобы ругать себя, а чтобы увидеть реальную картину.','Одну неделю взвешивай все. Даже масло на сковороде и «я только кусочек попробую».'],
+  kase:'<b>Как у моих девочек.</b> Насте долго не удавалось считать калории. Сейчас она 23 дня подряд считает всю еду, а коллеги спрашивают: «Насть, сколько у тебя жиров осталось?»',
+  short:'Часть еды и напитков не попадает в счет. Начни с недели честных записей, включая выходные.'},
+ D:{core:'Ты двигаешься меньше, чем кажется. На дефиците тело начинает экономить, и расход падает незаметно для тебя.',
+  scenes:['Сидячая работа, машина, вечером диван.','На диете становишься вялой и двигаешься еще меньше.','Тренировка есть, а в остальное время почти не встаешь.','Устаешь, хотя весь день сидишь.'],
+  why:'Бытовое движение - это 20-30% всего расхода, и у разных людей разница бывает в сотни ккал в день. На дефиците тело экономит: меньше шагов, больше сидения. Это и называют «встал метаболизм».',
+  steps:['Посмотри в телефоне среднее число шагов за неделю.','Прибавь к нему 2 000 шагов в день. Это 15-20 минут ходьбы.','Тренировка не заменяет шаги: двигайся в течение всего дня.'],
+  kase:'',
+  short:'Тело экономит энергию на движении. Прибавь к своим шагам 2 000 в день.'},
+ M:{core:'Вместе с весом уходят мышцы. Цифра на весах меньше, а тело не становится таким, как хочется.',
+  scenes:['Вес уходит, а тело остается «мягким».','Из спорта только кардио.','На завтрак кофе и бутерброд, белок от случая к случаю.','Зал пугает, и ты туда не идешь.'],
+  why:'На дефиците без белка и силовых вместе с весом уходят мышцы. Так было у меня в 2020 году: меню на 1 200 ккал, без силовых. Цифра на весах стала меньше, а тело стало не таким, как я хотела.',
+  steps:['Белок в каждый прием пищи: курица, индейка, рыба, тунец, творог, греческий йогурт, яйца, говядина, моцарелла.','Ориентир - около 1,6 г белка на кг веса. При весе 60 кг это примерно 95 г в день.','2-3 силовые в неделю по 30-40 минут.'],
+  kase:'<b>Как у моих девочек.</b> Софа пришла с целью «подтянутое тело». Силовые, белок, без запретов (в ее дневнике питания есть Mars) - и джинсы размера S.',
+  short:'Не хватает белка и силовых. Добавь белок в каждый прием пищи и 2-3 силовые в неделю.'},
+ V:{core:'Ты бросаешь как раз тогда, когда все начинает работать. Весы показывают воду, а не жир.',
+  scenes:['Встаешь на весы каждое утро.','Плюс 500 г - и день испорчен.','Неделя без минуса - и ты бросаешь.','Через 10 дней стараний: «у меня встал метаболизм».'],
+  why:'Стресс, цикл, соленый ужин, новые тренировки задерживают воду. Жир уходит, а весы стоят 1-2 недели. Именно здесь большинство бросает, и все начинается по кругу.',
+  steps:['Смотри не на один день, а на среднее за неделю.','Замеры талии и бедер - раз в 2 недели. Фото - 1-2 раза в месяц.','Если 2 недели весы стоят, а талия уходит - все работает. Не бросай.'],
+  kase:'<b>Как у моих девочек.</b> У Кристины за месяц минус 4 кг, но самое заметное в замерах: минус 6 см живот, минус 3 см талия, минус 3 см бедра.',
+  short:'Весы показывают воду, а не жир. Смотри на среднее за неделю и замеры раз в 2 недели.'},
+ S:{core:'Недосып и стресс незаметно добавляют калории. Днем держишься, а вечером сносит.',
+  scenes:['Спишь меньше 7 часов.','Вечером тянет на сладкое.','Ешь, когда скучно или нервно.','Днем держишься, а вечером сносит.'],
+  why:'После коротких ночей аппетит растет: люди съедают на 200-400 ккал больше и тянутся к сладкому. Заедания стресса незаметно добавляют много калорий.',
+  steps:['Ложись в одно и то же время. За час до сна убери телефон. Кофе - не позже 15:00.','Перед тем как открыть холодильник, спроси себя: я голодна или мне скучно, нервно?'],
+  kase:'<b>Как у моих девочек.</b> Кристина во время стресса забрасывала питание. Сейчас она не заедает стресс сладким и умеет отличать эмоциональный голод от физического.',
+  short:'Недосып и заедание стресса. Начни с одного времени отбоя и вопроса «я голодна или мне нервно?»'}
+};
+
+// ---------- состояние ----------
+function load(){ try{ return JSON.parse(localStorage.getItem(STORE)) || null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(st)); }catch(e){} }
+function sid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function getSrc(){ try{ return new URLSearchParams(location.search).get('src') || 'direct'; }catch(e){ return 'direct'; } }
+function fresh(started){ return {answers:[], idx:0, started:!!started, done:false, sid:sid(), sent:false}; }
+
+var st = load() || fresh(false);
+if(!st.answers || st.answers.length > Q.length){ st = fresh(false); }
+var SRC = getSrc();
+
+function $(id){ return document.getElementById(id); }
+function show(id){
+  ['s-cover','s-q','s-res'].forEach(function(s){ $(s).classList.toggle('on', s===id); });
+  window.scrollTo(0,0);
+}
+
+// ---------- подсчет ----------
+function score(answers){
+  var s = {K:0,D:0,M:0,V:0,S:0};
+  answers.forEach(function(a,i){ if(a==null || !Q[i]) return; var o = Q[i][2][a]; if(o) s[o[1]] += o[2]; });
+  return s;
+}
+function ranking(answers){
+  var s = score(answers);
+  var last = answers[Q.length-1]; var tb = (last!=null) ? Q[Q.length-1][2][last][1] : null;
+  return ORDER.slice().sort(function(a,b){
+    if(s[b]!==s[a]) return s[b]-s[a];
+    if(a===tb) return -1; if(b===tb) return 1;
+    return ORDER.indexOf(a)-ORDER.indexOf(b);
+  });
+}
+
+// ---------- вопросы ----------
+function renderQ(){
+  var i = st.idx, q = Q[i];
+  $('count').textContent = 'Вопрос ' + (i+1) + ' из ' + Q.length;
+  $('barfill').style.width = (i/Q.length*100) + '%';
+  $('qtext').textContent = q[0];
+  $('qhint').textContent = q[1];
+  var box = $('opts'); box.innerHTML = '';
+  q[2].forEach(function(o, k){
+    var b = document.createElement('button');
+    b.className = 'opt' + (st.answers[i]===k ? ' sel' : '');
+    b.textContent = o[0];
+    b.onclick = function(){ pick(k, b); };
+    box.appendChild(b);
+  });
+}
+var busy = false;
+function pick(k, el){
+  if(busy) return; busy = true;
+  el.classList.add('sel');
+  st.answers[st.idx] = k;
+  setTimeout(function(){
+    busy = false;
+    if(st.idx < Q.length-1){ st.idx++; save(); renderQ(); window.scrollTo(0,0); }
+    else { st.done = true; save(); renderRes(); }
+  }, 220);
+}
+
+// ---------- результат ----------
+function renderRes(){
+  var rank = ranking(st.answers), s = score(st.answers), w = rank[0], w2 = rank[1], r = R[w];
+  $('r-title').textContent = NAMES[w];
+  $('r-core').textContent = r.core;
+  fill('r-scenes', r.scenes); fill('r-steps', r.steps);
+  $('r-why').textContent = r.why;
+  if(r.kase){ $('r-case').innerHTML = r.kase; $('r-case').style.display = ''; } else { $('r-case').style.display = 'none'; }
+  if(s[w2] > 0){
+    $('r2-title').textContent = NAMES[w2];
+    $('r2-text').textContent = R[w2].short;
+    $('r-second').style.display = '';
+  } else { $('r-second').style.display = 'none'; }
+  var ch = $('chart'); ch.innerHTML = '';
+  rank.forEach(function(k){
+    var pct = Math.round(s[k]/MAX*100);
+    var row = document.createElement('div'); row.className = 'row' + (k===w ? ' main' : '');
+    row.innerHTML = '<div class="lbl"><span>' + NAMES[k] + '</span><b>' + pct + '%</b></div><div class="track"><i></i></div>';
+    ch.appendChild(row);
+    setTimeout(function(){ row.querySelector('i').style.width = pct + '%'; }, 60);
+  });
+  $('cta').href = BOT + KEY[w];
+  show('s-res');
+  sendStats(w, w2, s);
+}
+function fill(id, arr){
+  var ul = $(id); ul.innerHTML = '';
+  arr.forEach(function(x){ var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+}
+
+// ---------- статистика ----------
+function sendStats(w, w2, s){
+  if(!STATS_WEBHOOK || st.sent) return;
+  var data = {session_id: st.sid, src: SRC, result: NAMES[w], second: NAMES[w2], scores: s,
+    answers: st.answers.map(function(a){ return a+1; })};
+  try{
+    fetch(STATS_WEBHOOK, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
+    st.sent = true; save();
+  }catch(e){}
+}
+$('cta').addEventListener('click', function(){
+  if(!STATS_WEBHOOK) return;
+  try{
+    var body = new Blob([JSON.stringify({session_id: st.sid, mark_cta:'да'})], {type:'text/plain;charset=utf-8'});
+    navigator.sendBeacon(STATS_WEBHOOK, body);
+  }catch(e){}
+});
+
+// ---------- кнопки ----------
+$('start').onclick = function(){ st.started = true; save(); show('s-q'); renderQ(); };
+$('back').onclick = function(){
+  if(st.idx > 0){ st.idx--; save(); renderQ(); }
+  else { show('s-cover'); }
+};
+$('again').onclick = function(){ st = fresh(true); save(); show('s-q'); renderQ(); };
+$('share').onclick = function(){
+  var url = location.origin + location.pathname;
+  var data = {title:'Что держит твой вес', text:'Прошла тест фитнес-тренера Нелли. Попробуй:', url:url};
+  if(navigator.share){ navigator.share(data).catch(function(){}); return; }
+  var done = function(){ var t = $('toast'); t.classList.add('on'); setTimeout(function(){ t.classList.remove('on'); }, 1800); };
+  if(navigator.clipboard){ navigator.clipboard.writeText(url).then(done, done); }
+  else { var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} ta.remove(); done(); }
+};
+
+// ---------- старт ----------
+if(st.done && st.answers.length===Q.length){ renderRes(); }
+else if(st.started){ show('s-q'); renderQ(); }
+else { show('s-cover'); }
+</script>
+</body>
+</html>
